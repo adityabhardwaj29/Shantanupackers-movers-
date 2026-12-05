@@ -85,7 +85,6 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 85px;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 
 body {
@@ -1981,6 +1980,7 @@ button {
 
 .breadcrumb-sep {
   color: var(--text-light);
+  -webkit-user-select: none;
   user-select: none;
 }
 
