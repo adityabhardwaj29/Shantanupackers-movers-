@@ -135,6 +135,7 @@
     faqItems.forEach(function (item) {
       const questionBtn = item.querySelector('.faq-question');
       if (!questionBtn) return;
+      questionBtn.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false');
 
       questionBtn.addEventListener('click', function () {
         const isActive = item.classList.contains('active');
@@ -142,11 +143,14 @@
         // Close all other items
         faqItems.forEach(function (other) {
           other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
         });
 
         // Toggle clicked
         if (!isActive) {
           item.classList.add('active');
+          questionBtn.setAttribute('aria-expanded', 'true');
         }
       });
     });

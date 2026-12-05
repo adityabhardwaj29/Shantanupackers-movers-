@@ -534,7 +534,7 @@ Deno.serve(async (req: Request) => {
     // Client may suggest an ID; we use it only if it starts with "STN-".
     // Otherwise we generate one server-side.
     const clientSuggestedId = String(body.quote_id ?? "").trim();
-    const quoteId = clientSuggestedId.startsWith("STN-") ? clientSuggestedId : generateQuoteId();
+    const quoteId = /^STN-\d{4}-\d{6}$/.test(clientSuggestedId) ? clientSuggestedId : generateQuoteId();
 
     const submittedAt = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 
