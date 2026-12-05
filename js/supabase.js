@@ -69,6 +69,31 @@ function sanitizeInput(input) {
     .slice(0, 1000);
 }
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function normalizeIndianPhone(phone) {
+  let digits = String(phone || '').replace(/[^0-9]/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  return digits;
+}
+
+function isValidIndianMobile(phone) {
+  const normalized = normalizeIndianPhone(phone);
+  return /^[6-9]\d{9}$/.test(normalized);
+}
+
 /**
  * Submits a quote request to Supabase Edge Function.
  *
@@ -76,19 +101,32 @@ function sanitizeInput(input) {
  * 1. Frontend locks submission button to prevent double-clicks.
  * 2. Generates unique Quote ID (STN-YYYY-XXXXXX).
  * 3. Sends ONE POST request to Edge Function.
- * 4. Edge Function: validates -> checks duplicate -> inserts 1 row -> sends email.
- * 5. If webhook (STN-booking-webhook) fires on INSERT: Edge Function detects it
- *    via body.type === "INSERT" and ONLY sends email (no second DB insert).
- * 6. If Edge Function unreachable: saves to localStorage only (no silent DB insert).
- *
- * NO FALLBACK DB INSERT — this is intentional to prevent duplicate rows.
+ * 4. If Edge Function unreachable or returns an error: returns { success: false }
+ *    so UI shows a real error + retry option (never fake success).
  */
 async function submitQuoteRequest(data) {
-  const cleanPhone = String(data.phone || '').replace(/[^0-9]/g, '');
+  // Honeypot anti-spam check
+  if (data.company_hp && String(data.company_hp).trim().length > 0) {
+    return {
+      success: false,
+      source: 'spam_blocked',
+      message: 'Unable to submit request. Please call +91 8218059678.'
+    };
+  }
+
+  const cleanPhone = normalizeIndianPhone(data.phone);
+  if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+    return {
+      success: false,
+      source: 'validation_error',
+      message: 'Please enter a valid 10-digit Indian mobile number (starting with 6–9).'
+    };
+  }
+
   const quoteId = data.quote_id || generateQuoteId();
   const submissionKey = `${cleanPhone}_${String(data.pickup_location || '').slice(0, 30)}_${String(data.drop_location || '').slice(0, 30)}`;
 
-  // 1. Double-click & rapid re-submission guard (client-side only, not trusted server-side)
+  // 1. Double-click & rapid re-submission guard (client-side only)
   if (completedQuotes.has(quoteId) || activeSubmissions.has(submissionKey)) {
     return {
       success: true,
@@ -100,27 +138,31 @@ async function submitQuoteRequest(data) {
 
   activeSubmissions.add(submissionKey);
 
-  // 2. Prepare sanitized payload
+  // 2. Prepare sanitized payload (email is optional: null if blank)
+  const rawEmail = sanitizeInput(data.email || '').toLowerCase();
   const cleanPayload = {
     quote_id: quoteId,
     full_name: sanitizeInput(data.full_name || data.fullName),
     phone: cleanPhone,
-    email: sanitizeInput(data.email || '').toLowerCase() || `${cleanPhone}@shantanupackers.com`,
+    email: rawEmail || null,
     pickup_location: sanitizeInput(data.pickup_location || data.pickup),
     drop_location: sanitizeInput(data.drop_location || data.drop),
-    moving_date: data.moving_date || data.movingDate || new Date().toISOString().split('T')[0],
-    moving_time: sanitizeInput(data.moving_time || data.movingTime || 'Morning (8 AM - 12 PM)'),
+    moving_date: data.moving_date || data.movingDate || new Date(Date.now() + 86400000).toISOString().split('T')[0],
+    moving_time: sanitizeInput(data.moving_time || data.movingTime || 'Morning (7:30 AM - 10:30 AM)'),
     service_type: sanitizeInput(data.service_type || data.serviceType || 'Household Shifting'),
     vehicle_type: sanitizeInput(data.vehicle_type || data.vehicleType || 'Standard Move'),
     floor_number: sanitizeInput(data.floor_number || data.floorNumber || 'Ground Floor'),
     lift_available: Boolean(data.lift_available),
     packing_required: sanitizeInput(data.packing_required || 'Full Professional 4-Layer Packing'),
-    additional_notes: sanitizeInput(data.additional_notes || data.notes || '')
+    additional_notes: sanitizeInput(data.additional_notes || data.notes || ''),
+    company_hp: ''
   };
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
   try {
     // 3. Single insertion path: Edge Function ONLY
-    // This is the ONLY place a DB row is created. No fallback DB insert below.
     const edgeFunctionUrl = `${SUPABASE_CONFIG.url}/functions/v1/submit-quote`;
 
     const response = await fetch(edgeFunctionUrl, {
@@ -130,7 +172,8 @@ async function submitQuoteRequest(data) {
         'apikey': SUPABASE_CONFIG.anonKey,
         'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`
       },
-      body: JSON.stringify(cleanPayload)
+      body: JSON.stringify(cleanPayload),
+      signal: controller ? controller.signal : undefined
     });
 
     if (response.ok) {
@@ -138,31 +181,27 @@ async function submitQuoteRequest(data) {
       const finalQuoteId = result.quote_id || quoteId;
 
       completedQuotes.add(finalQuoteId);
-      activeSubmissions.delete(submissionKey);
       saveToLocalBackup({ ...cleanPayload, quote_id: finalQuoteId });
 
       return {
         success: true,
         quoteId: finalQuoteId,
+        isDuplicate: Boolean(result.is_duplicate),
         source: 'edge_function',
-        message: result.message || 'Quote registered successfully.'
+        message: result.message || 'Quote request registered successfully.'
       };
     }
 
     // Edge Function returned HTTP error (4xx / 5xx)
-    let errorMessage = 'Quote submission failed. Please call us at +91 8218059678.';
+    let errorMessage = 'Quote submission could not be completed. Please retry or call +91 8218059678.';
     try {
       const errBody = await response.json();
-      if (errBody && errBody.error) {
-        // Return user-visible errors (validation) but not internal errors
-        if (response.status === 400 || response.status === 429) {
-          errorMessage = errBody.error;
-        }
+      if (errBody && errBody.error && (response.status === 400 || response.status === 429)) {
+        errorMessage = errBody.error;
       }
     } catch { /* ignore parse error */ }
 
-    activeSubmissions.delete(submissionKey);
-    saveToLocalBackup(cleanPayload); // Save locally so no customer data is lost
+    saveToLocalBackup(cleanPayload);
 
     return {
       success: false,
@@ -172,17 +211,21 @@ async function submitQuoteRequest(data) {
     };
 
   } catch (networkErr) {
-    // Network failure (offline / CORS / timeout)
-    console.warn('Edge Function network error - saving locally:', networkErr?.message);
-    activeSubmissions.delete(submissionKey);
+    const isTimeout = networkErr && networkErr.name === 'AbortError';
+    console.warn('Edge Function network error:', networkErr?.message);
     saveToLocalBackup(cleanPayload);
 
     return {
       success: false,
       quoteId: quoteId,
-      source: 'network_error',
-      message: 'Network error. Please check your connection or call us at +91 8218059678.'
+      source: isTimeout ? 'timeout_error' : 'network_error',
+      message: isTimeout
+        ? 'The request timed out. Please retry or call us directly at +91 8218059678.'
+        : 'Network error while submitting. Please check your connection and retry, or call +91 8218059678.'
     };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+    activeSubmissions.delete(submissionKey);
   }
 }
 
@@ -222,6 +265,9 @@ window.ShantanuDB = {
   submitQuoteRequest,
   generateQuoteId,
   sanitizeInput,
+  escapeHtml,
+  normalizeIndianPhone,
+  isValidIndianMobile,
   getLocalQuotes,
   getSupabaseClient
 };

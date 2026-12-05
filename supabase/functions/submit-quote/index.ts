@@ -41,10 +41,10 @@ const RESEND_FROM_EMAIL = Deno.env.get("RESEND_FROM_EMAIL") || "Shantanu Movers 
 
 // ─── Allowed CORS Origins ─────────────────────────────────────────────────────
 const ALLOWED_ORIGINS = new Set([
-  "https://www.shantanupackers.com",
-  "https://shantanupackers.com",
   "https://www.shantanupackersandmovers.com",
   "https://shantanupackersandmovers.com",
+  "https://www.shantanupackers.com",
+  "https://shantanupackers.com",
   "http://localhost:3000",
   "http://localhost:5173",
   "http://localhost:8080",
@@ -79,7 +79,7 @@ function corsHeaders(req: Request): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": allowed && origin
       ? origin
-      : "https://www.shantanupackers.com",
+      : "https://www.shantanupackersandmovers.com",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Max-Age": "86400",
@@ -117,7 +117,7 @@ function buildEmailHtml(d: {
   quoteId: string;
   name: string;
   phone: string;
-  email: string;
+  email: string | null;
   pickup: string;
   drop: string;
   date: string;
@@ -189,7 +189,7 @@ function buildEmailHtml(d: {
                   </tr>
                   <tr>
                     <td style="padding:6px 0;font-size:13px;font-weight:600;color:#64748b;">Email</td>
-                    <td style="padding:6px 0;font-size:13px;color:#0f172a;">${esc(d.email)}</td>
+                    <td style="padding:6px 0;font-size:13px;color:#0f172a;">${d.email ? esc(d.email) : "Not provided"}</td>
                   </tr>
                 </table>
               </div>
@@ -376,7 +376,15 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    // ── 3. Server-Side Validation ─────────────────────────────────────────────
+    // ── 3. Honeypot & Server-Side Validation ──────────────────────────────────
+    const hpVal = String(body.company_hp ?? body.website ?? "").trim();
+    if (hpVal.length > 0) {
+      return new Response(
+        JSON.stringify({ error: "Invalid form submission." }),
+        { status: 400, headers: { ...hdrs, "Content-Type": "application/json" } }
+      );
+    }
+
     const rawName = String(body.full_name ?? "").trim();
     if (rawName.length < 2 || rawName.length > 100) {
       return new Response(
@@ -385,17 +393,27 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const rawPhone = String(body.phone ?? "").replace(/[^0-9]/g, "").slice(0, 15);
-    if (rawPhone.length < 10) {
+    let rawPhone = String(body.phone ?? "").replace(/[^0-9]/g, "");
+    if (rawPhone.length === 12 && rawPhone.startsWith("91")) rawPhone = rawPhone.slice(2);
+    else if (rawPhone.length === 11 && rawPhone.startsWith("0")) rawPhone = rawPhone.slice(1);
+    rawPhone = rawPhone.slice(0, 15);
+    if (!/^[6-9]\d{9}$/.test(rawPhone)) {
       return new Response(
-        JSON.stringify({ error: "Please provide a valid 10-digit mobile number." }),
+        JSON.stringify({ error: "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." }),
         { status: 400, headers: { ...hdrs, "Content-Type": "application/json" } }
       );
     }
 
-    let cleanEmail = String(body.email ?? "").trim().toLowerCase().slice(0, 150);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      cleanEmail = `${rawPhone}@shantanupackers.com`;
+    const rawEmailInput = String(body.email ?? "").trim().toLowerCase().slice(0, 150);
+    let cleanEmail: string | null = null;
+    if (rawEmailInput) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmailInput)) {
+        return new Response(
+          JSON.stringify({ error: "Please provide a valid email address or leave it blank." }),
+          { status: 400, headers: { ...hdrs, "Content-Type": "application/json" } }
+        );
+      }
+      cleanEmail = rawEmailInput;
     }
 
     const rawPickup = String(body.pickup_location ?? "").trim().slice(0, 300);

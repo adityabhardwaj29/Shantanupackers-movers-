@@ -5,7 +5,7 @@
    MSME Registration: UDYAM-MH-17-0244739 | Nalasopara East, Palghar, Mumbai
    ========================================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+/* Fonts are loaded via <link> in HTML with preconnect + display=swap for optimal LCP */
 
 /* =========================================================================
    1. DESIGN TOKENS
@@ -463,7 +463,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .nav-menu {
   display: none;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
 }
 @media (min-width: 1024px) {
   .nav-menu { display: flex; }
@@ -471,14 +471,19 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .nav-item {
   font-family: var(--font-head);
-  font-size: 0.88rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-main);
-  padding: 0.45rem 0.85rem;
+  padding: 0.38rem 0.55rem;
   border-radius: var(--r-full);
   transition: var(--t);
   text-decoration: none;
   position: relative;
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  .nav-menu { gap: 0.25rem; }
+  .nav-item { font-size: 0.85rem; padding: 0.42rem 0.68rem; }
 }
 .nav-item:hover {
   color: var(--primary);
@@ -518,7 +523,9 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   padding: 0.5rem 0;
   z-index: 1000;
 }
-.nav-dropdown:hover .dropdown-menu { display: block; }
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu { display: block; }
 .dropdown-link {
   display: block;
   padding: 0.5rem 1.25rem;
@@ -537,20 +544,29 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-shrink: 0;
+}
+.nav-actions .btn {
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  min-height: 42px;
 }
 .nav-actions .btn-phone,
 .nav-actions .btn-green {
   display: none;
 }
-@media (min-width: 1180px) {
-  .nav-actions .btn-phone,
+@media (min-width: 1360px) {
+  .nav-actions .btn-phone {
+    display: inline-flex;
+  }
+}
+@media (min-width: 820px) and (max-width: 1023px) {
   .nav-actions .btn-green {
     display: inline-flex;
   }
 }
-@media (min-width: 820px) {
+@media (min-width: 1140px) {
   .nav-actions .btn-green {
     display: inline-flex;
   }
@@ -1486,10 +1502,255 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   margin-bottom: 1.5rem;
   border-radius: var(--r-xl);
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
 }
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 560px;
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+.pricing-table th {
+  background: var(--dark-900);
+  color: #FFFFFF;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pricing-table tr:last-child td { border-bottom: none; }
+.pricing-table tr:nth-child(even) td { background: var(--bg-page); }
+
+/* Honeypot Spam Field */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Inline Validation & Form Alerts */
+.field-error {
+  display: block;
+  color: #DC2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+.input-ctrl.is-invalid {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+.form-alert {
+  border-radius: var(--r-md);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.form-alert.error {
+  background: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  color: #991B1B;
+}
+.form-alert.success {
+  background: var(--green-light);
+  border: 1.5px solid var(--green-border);
+  color: #065F46;
+}
+.form-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Breadcrumbs */
+.breadcrumb-nav {
+  margin-bottom: 0.85rem;
+}
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.breadcrumb-list.left {
+  justify-content: flex-start;
+}
+.breadcrumb-list a {
+  color: var(--primary);
+  transition: color 0.2s;
+}
+.breadcrumb-list a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+.breadcrumb-sep {
+  color: var(--text-light);
+  user-select: none;
+}
+
+/* Service Detail & AEO Sections */
+.inclusions-exclusions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+@media (max-width: 768px) {
+  .inclusions-exclusions-grid { grid-template-columns: 1fr; }
+}
+.inc-exc-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--r-xl);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-subtle);
+}
+.inc-exc-card.included { border-top: 4px solid var(--green); }
+.inc-exc-card.excluded { border-top: 4px solid #F59E0B; }
+.inc-exc-title {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.check-list-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.check-list-clean li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+.check-list-clean li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Local Coverage Pills */
+.coverage-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+}
+.coverage-pill {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-light);
+  color: var(--text-main);
+  font-family: var(--font-head);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: var(--shadow-subtle);
+}
+.coverage-pill svg { color: var(--primary); width: 14px; height: 14px; }
+
+/* AEO Direct Answer Card */
+.aeo-answer-box {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.aeo-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Reusable helper classes to avoid inline styles */
+.quote-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 540px) {
+  .quote-inputs-grid { grid-template-columns: 1fr; }
+}
+.srv-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.srv-check-item svg {
+  color: var(--green);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.contact-info-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.contact-info-actions .btn {
+  flex: 1 1 140px;
+}
+.page-banner {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-light);
+}
+.img-frame-rounded {
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--bg-alt);
+}
+.img-frame-rounded img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
 
 .reveal {
   opacity: 0;

@@ -3,17 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rates & Pricing | Shantanu Packers and Movers — Transparent Moving Estimates</title>
-  <meta name="description" content="View transparent, upfront pricing for local and domestic relocations with Shantanu Packers and Movers. Zero hidden fees, binding quotations.">
-  <link rel="canonical" href="https://shantanupackers-movers-nine.vercel.app/pricing.html">
+  <title>Rates &amp; Pricing | Shantanu Packers and Movers — Estimates &amp; Cost Factors</title>
+  <meta name="description" content="Understand relocation pricing at Shantanu Packers and Movers (UDYAM-MH-17-0244739): local shifting starting estimates, intercity/domestic quotes, vehicle &amp; office rates, GST, and insurance terms.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#EA580C">
+  <link rel="canonical" href="https://www.shantanupackersandmovers.com/pricing">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shantanu Packers and Movers">
+  <meta property="og:title" content="Rates &amp; Pricing | Shantanu Packers and Movers">
+  <meta property="og:description" content="Local shifting starting estimates and transparent cost factors for intercity, domestic, vehicle, and office relocation.">
+  <meta property="og:image" content="https://www.shantanupackersandmovers.com/assets/images/logo.png">
+  <meta property="og:url" content="https://www.shantanupackersandmovers.com/pricing">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://www.shantanupackersandmovers.com/pricing",
+        "name": "Rates & Pricing — Shantanu Packers and Movers"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.shantanupackersandmovers.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Rates & Pricing", "item": "https://www.shantanupackersandmovers.com/pricing" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <link rel="stylesheet" href="css/style.css?v=3.0.0">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
-  <script src="js/main.js?v=2.2.0" defer></script>
+  <script src="js/main.js?v=3.0.0" defer></script>
 
   <style>
     .pricing-grid-3 {
@@ -27,7 +56,7 @@
       background: #FFFFFF;
       border: 1.5px solid var(--border-light);
       border-radius: var(--r-2xl);
-      padding: 2.5rem 2rem;
+      padding: 2.25rem 1.75rem;
       box-shadow: var(--shadow-subtle);
       display: flex;
       flex-direction: column;
@@ -35,14 +64,10 @@
       position: relative;
       transition: var(--t);
     }
-    .pricing-tier-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-card);
-      border-color: var(--primary-border);
-    }
     .pricing-tier-card.featured {
       border-color: var(--primary);
       box-shadow: var(--shadow-orange);
+      margin-top: 0.5rem;
     }
     .pricing-featured-badge {
       position: absolute;
@@ -58,81 +83,49 @@
       border-radius: var(--r-full);
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      white-space: nowrap;
     }
-    .tier-title {
-      font-family: var(--font-head);
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-    .tier-price-row {
-      margin: 1rem 0 1.25rem 0;
-      display: flex;
-      align-items: baseline;
-      gap: 0.35rem;
-    }
-    .tier-price {
-      font-family: var(--font-head);
-      font-size: 2.25rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1;
-    }
-    .tier-price-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    .tier-title { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; color: var(--text-main); }
+    .tier-price-row { margin: 1rem 0 1.25rem 0; display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; }
+    .tier-price { font-family: var(--font-head); font-size: 2.15rem; font-weight: 900; color: var(--primary); line-height: 1; }
+    .tier-price-sub { font-size: 0.85rem; color: var(--text-muted); }
     .tier-features-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      padding: 1.5rem 0;
+      gap: 0.7rem;
+      padding: 1.25rem 0;
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
-    .tier-feature-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-    .tier-feature-item svg { color: var(--green); width: 16px; height: 16px; flex-shrink: 0; }
+    .tier-feature-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.88rem; color: var(--text-main); }
+    .tier-feature-item svg { color: var(--green); width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
   </style>
 </head>
 <body>
 
-  <!-- TOP INFORMATION BAR -->
   <div class="top-info-bar">
     <div class="container top-info-inner">
       <div class="top-left">
         <div style="display:inline-flex;align-items:center;gap:0.45rem;">
           <span class="pulse-dot"></span>
-          <span>24/7 Mumbai Relocation Helpline</span>
+          <span>Mumbai &amp; Palghar Relocation Desk</span>
         </div>
         <span style="opacity:0.4;">•</span>
         <div>Govt. MSME Reg: <strong>UDYAM-MH-17-0244739</strong></div>
       </div>
       <div class="top-right">
-        <a href="tel:+918218059678" class="top-link">
-          <i data-lucide="phone-call" style="width:14px;height:14px;"></i>
-          <span>+91 8218059678</span>
-        </a>
+        <a href="tel:+918218059678" class="top-link"><i data-lucide="phone-call" style="width:14px;height:14px;"></i><span>+91 8218059678</span></a>
         <span style="opacity:0.4;">|</span>
-        <a href="mailto:shantanupackers@gmail.com" class="top-link">
-          <i data-lucide="mail" style="width:14px;height:14px;"></i>
-          <span>shantanupackers@gmail.com</span>
-        </a>
+        <a href="mailto:shantanupackers@gmail.com" class="top-link"><i data-lucide="mail" style="width:14px;height:14px;"></i><span>shantanupackers@gmail.com</span></a>
       </div>
     </div>
   </div>
 
-  <!-- NAVBAR -->
   <header class="site-navbar" id="site-header">
     <div class="container navbar-inner">
-      <a href="index.html" class="nav-brand" title="Shantanu Packers and Movers">
-        <img src="assets/images/logo.png" alt="Shantanu Packers and Movers Logo" class="brand-img" width="48" height="48">
+      <a href="/" class="nav-brand" title="Shantanu Packers and Movers">
+        <img src="assets/images/shantanu-logo.webp" alt="Shantanu Packers and Movers Logo" class="brand-img" width="48" height="48">
         <div class="brand-text">
           <span class="brand-name">SHANTANU <span>PACKERS</span></span>
           <span class="brand-tag">MUMBAI &amp; PAN-INDIA RELOCATION</span>
@@ -140,251 +133,368 @@
       </a>
 
       <nav class="nav-menu" aria-label="Main Navigation">
-        <a href="index.html" class="nav-item">Home</a>
-        <a href="about.html" class="nav-item">About</a>
-        <a href="services.html" class="nav-item">Services</a>
-        <a href="gallery.html" class="nav-item">Gallery</a>
-        <a href="pricing.html" class="nav-item active">Rates</a>
-        <a href="contact.html" class="nav-item">Contact</a>
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About</a>
+        <a href="/services" class="nav-item">Services</a>
+        <a href="/pricing" class="nav-item active">Rates</a>
+        <a href="/gallery" class="nav-item">Gallery</a>
+        <a href="/faqs" class="nav-item">FAQs</a>
+        <a href="/contact" class="nav-item">Contact</a>
         <div class="nav-dropdown">
-          <a href="#" class="nav-item" style="display:inline-flex;align-items:center;gap:0.25rem;">
+          <button type="button" class="nav-item" aria-haspopup="true" aria-expanded="false" style="display:inline-flex;align-items:center;gap:0.25rem;">
             Legal <i data-lucide="chevron-down" style="width:14px;height:14px;"></i>
-          </a>
+          </button>
           <div class="dropdown-menu">
-            <a href="terms-and-conditions.html" class="dropdown-link">Terms &amp; Conditions</a>
-            <a href="privacy-policy.html" class="dropdown-link">Privacy Policy</a>
+            <a href="/terms-and-conditions" class="dropdown-link">Terms &amp; Conditions</a>
+            <a href="/privacy-policy" class="dropdown-link">Privacy Policy</a>
           </div>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <a href="tel:+918218059678" class="btn btn-phone">
-          <i data-lucide="phone-call" style="width:16px;height:16px;"></i>
-          <span>+91 8218059678</span>
-        </a>
-        <a href="https://wa.me/918218059678?text=Hi!%20I%20need%20a%20quote%20for%20relocation." target="_blank" rel="noopener" class="btn btn-green">
-          <i data-lucide="message-circle" style="width:16px;height:16px;"></i>
-          <span>WhatsApp</span>
-        </a>
-        <a href="quote.html" class="btn btn-primary">
-          <span>Get Free Quote</span>
-        </a>
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Open mobile navigation menu">
-          <i data-lucide="menu" style="width:22px;height:22px;"></i>
-        </button>
+        <a href="tel:+918218059678" class="btn btn-phone"><i data-lucide="phone-call" style="width:16px;height:16px;"></i><span>+91 8218059678</span></a>
+        <a href="https://wa.me/918218059678?text=Hello%20Shantanu%20Packers%20%26%20Movers%2C%20I%20need%20a%20relocation%20quotation.%20Please%20contact%20me." target="_blank" rel="noopener" class="btn btn-green"><i data-lucide="message-circle" style="width:16px;height:16px;"></i><span>WhatsApp</span></a>
+        <a href="/quote" class="btn btn-primary"><span>Get Free Quote</span></a>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Open mobile navigation menu" aria-expanded="false"><i data-lucide="menu" style="width:22px;height:22px;"></i></button>
       </div>
     </div>
   </header>
 
-  <!-- MOBILE DRAWER -->
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
     <div class="drawer-panel">
       <div class="drawer-header">
-        <a href="index.html" class="nav-brand">
-          <img src="assets/images/logo.png" alt="Shantanu Logo" class="brand-img" style="height:36px">
+        <a href="/" class="nav-brand">
+          <img src="assets/images/shantanu-logo.webp" alt="Shantanu Logo" class="brand-img" width="36" height="36" style="height:36px">
           <div class="brand-text">
             <span class="brand-name" style="font-size:1.05rem;">SHANTANU <span>PACKERS</span></span>
             <span class="brand-tag">RELOCATION EXPERTS</span>
           </div>
         </a>
-        <button class="hamburger-btn" id="drawer-close-btn" aria-label="Close menu" style="width:36px;height:36px;">
-          <i data-lucide="x" style="width:18px;height:18px;"></i>
-        </button>
+        <button type="button" class="hamburger-btn" id="drawer-close-btn" aria-label="Close menu" style="width:36px;height:36px;"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
       </div>
-      <nav class="drawer-body">
-        <a href="index.html" class="drawer-link">Home <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="about.html" class="drawer-link">About Us <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="services.html" class="drawer-link">Services <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="gallery.html" class="drawer-link">Photo Gallery <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="pricing.html" class="drawer-link active">Rates &amp; Pricing <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="contact.html" class="drawer-link">Contact Us <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="terms-and-conditions.html" class="drawer-link">Terms &amp; Conditions <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
-        <a href="privacy-policy.html" class="drawer-link">Privacy Policy <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+      <nav class="drawer-body" aria-label="Mobile Navigation">
+        <a href="/" class="drawer-link">Home <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/about" class="drawer-link">About Us <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/services" class="drawer-link">All Services <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/pricing" class="drawer-link active">Rates &amp; Pricing <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/gallery" class="drawer-link">Photo Gallery <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/faqs" class="drawer-link">FAQs <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/contact" class="drawer-link">Contact Us <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/terms-and-conditions" class="drawer-link">Terms &amp; Conditions <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="/privacy-policy" class="drawer-link">Privacy Policy <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
       </nav>
       <div class="drawer-footer">
-        <a href="quote.html" class="btn btn-primary btn-full"><i data-lucide="file-text"></i> Get Free Quote</a>
+        <a href="/quote" class="btn btn-primary btn-full"><i data-lucide="file-text"></i> Get Free Quote</a>
         <a href="tel:+918218059678" class="btn btn-phone btn-full"><i data-lucide="phone-call"></i> Call +91 8218059678</a>
-        <a href="https://wa.me/918218059678" target="_blank" rel="noopener" class="btn btn-green btn-full"><i data-lucide="message-circle"></i> WhatsApp Us</a>
+        <a href="https://wa.me/918218059678?text=Hello%20Shantanu%20Packers%20%26%20Movers%2C%20I%20need%20a%20relocation%20quotation.%20Please%20contact%20me." target="_blank" rel="noopener" class="btn btn-green btn-full"><i data-lucide="message-circle"></i> WhatsApp Us</a>
       </div>
     </div>
   </div>
 
   <main>
-    <!-- PAGE TITLE BANNER -->
-    <section class="section-sm" style="background:var(--bg-alt);border-bottom:1px solid var(--border-light);">
+    <section class="section-sm page-banner">
       <div class="container" style="text-align:center;">
-        <div class="badge-pill orange">TRANSPARENT TARIFF CARDS</div>
-        <h1 class="sec-title">Estimated Relocation Rates</h1>
-        <p class="sec-desc">Indicative starting estimates with zero hidden charges. Get an exact binding quote based on your inventory.</p>
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="/">Home</a></li>
+            <li class="breadcrumb-sep">›</li>
+            <li aria-current="page">Rates &amp; Pricing</li>
+          </ol>
+        </nav>
+        <div class="badge-pill orange">TRANSPARENT PRICING STRUCTURE</div>
+        <h1 class="sec-title">Relocation Estimates &amp; Cost Factors</h1>
+        <p class="sec-desc">Indicative base estimates for local shifting along with exact pricing factors for intercity, domestic, vehicle, and office moves.</p>
       </div>
     </section>
 
-    <!-- PRICING TIERS -->
+    <!-- 1. LOCAL SHIFTING INDICATIVE ESTIMATES -->
     <section class="section section-white">
       <div class="container">
-        <div class="pricing-grid-3">
-
-          <!-- 1 BHK -->
-          <div class="pricing-tier-card">
-            <div>
-              <div class="badge-pill orange">LOCAL / INTERCITY</div>
-              <h2 class="tier-title">1 BHK Household Shifting</h2>
-              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Ideal for single professionals or couples moving essential appliances &amp; furniture.</p>
-              <div class="tier-price-row">
-                <span class="tier-price">₹3,000*</span>
-                <span class="tier-price-sub">Starting estimate</span>
-              </div>
-              <div class="tier-features-list">
-                <div class="tier-feature-item"><i data-lucide="check"></i> 4-Layer Air Bubble Wrapping</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 1 Dedicated Tata Ace / Small Truck</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 2 Professional Moving Technicians</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Loading, Transit &amp; Unloading</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Basic Transit Insurance Included</div>
-              </div>
-            </div>
-            <a href="quote.html" class="btn btn-outline btn-full">Get 1 BHK Quote</a>
-          </div>
-
-          <!-- 2 BHK -->
-          <div class="pricing-tier-card featured">
-            <span class="pricing-featured-badge">MOST POPULAR</span>
-            <div>
-              <div class="badge-pill orange">LOCAL / INTERCITY</div>
-              <h2 class="tier-title">2 BHK Household Shifting</h2>
-              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Complete family relocation for 2BHK apartments including all large furniture &amp; appliances.</p>
-              <div class="tier-price-row">
-                <span class="tier-price">₹5,500*</span>
-                <span class="tier-price-sub">Starting estimate</span>
-              </div>
-              <div class="tier-features-list">
-                <div class="tier-feature-item"><i data-lucide="check"></i> Heavy German Bubble Wrapping</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 1 Dedicated 14ft Enclosed Container</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 4 Trained Uniformed Packers</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Furniture Disassembly &amp; Setup</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Fragile Glassware Crating</div>
-              </div>
-            </div>
-            <a href="quote.html" class="btn btn-primary btn-full">Get 2 BHK Quote</a>
-          </div>
-
-          <!-- 3 BHK+ -->
-          <div class="pricing-tier-card">
-            <div>
-              <div class="badge-pill orange">LOCAL / INTERCITY</div>
-              <h2 class="tier-title">3 BHK+ Premium Shifting</h2>
-              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Comprehensive move for large apartments, villas, and multi-bedroom bungalows.</p>
-              <div class="tier-price-row">
-                <span class="tier-price">₹8,500*</span>
-                <span class="tier-price-sub">Starting estimate</span>
-              </div>
-              <div class="tier-features-list">
-                <div class="tier-feature-item"><i data-lucide="check"></i> Full Comprehensive Packing</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 17ft–19ft Large Container Fleet</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> 6 Certified Moving Technicians</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Dedicated Move Supervisor On-Site</div>
-                <div class="tier-feature-item"><i data-lucide="check"></i> Complete Room-by-Room Placement</div>
-              </div>
-            </div>
-            <a href="quote.html" class="btn btn-outline btn-full">Get 3 BHK Quote</a>
-          </div>
-
+        <div class="sec-header">
+          <div class="badge-pill orange">LOCAL SHIFTING ESTIMATES</div>
+          <h2 class="sec-title">Indicative Local Shifting Starting Rates</h2>
+          <p class="sec-desc">Applicable to standard local moves within nearby Nalasopara, Vasai-Virar, and Palghar corridors before survey adjustments.</p>
         </div>
 
-        <p style="text-align:center;font-size:0.82rem;color:var(--text-muted);margin-top:2rem;">
-          * Rates listed above are standard base estimates. Actual charges vary based on distance, floor level, elevator availability, and specialized packing requirements.
+        <div class="pricing-grid-3">
+          <div class="pricing-tier-card">
+            <div>
+              <div class="badge-pill orange">LOCAL HOUSEHOLD</div>
+              <h3 class="tier-title">1 BHK Local Shifting</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Suitable for compact apartments with essential furniture and appliances.</p>
+              <div class="tier-price-row">
+                <span class="tier-price">₹3,000*</span>
+                <span class="tier-price-sub">Indicative starting base</span>
+              </div>
+              <div class="tier-features-list">
+                <div class="tier-feature-item"><i data-lucide="check"></i> Protective bubble &amp; corrugated wrapping</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Suitable small commercial carrier</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Trained loading &amp; unloading team</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Itemized written quote before dispatch</div>
+              </div>
+            </div>
+            <a href="/quote?size=1+BHK+Family+Move" class="btn btn-outline btn-full">Request 1 BHK Quote</a>
+          </div>
+
+          <div class="pricing-tier-card featured">
+            <span class="pricing-featured-badge">STANDARD FAMILY MOVE</span>
+            <div>
+              <div class="badge-pill orange">LOCAL HOUSEHOLD</div>
+              <h3 class="tier-title">2 BHK Local Shifting</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Suitable for standard 2 BHK households including beds, sofa, fridge, and appliances.</p>
+              <div class="tier-price-row">
+                <span class="tier-price">₹5,500*</span>
+                <span class="tier-price-sub">Indicative starting base</span>
+              </div>
+              <div class="tier-features-list">
+                <div class="tier-feature-item"><i data-lucide="check"></i> 4-layer furniture &amp; appliance wrapping</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Medium enclosed carrier allocation</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Basic bed/table disassembly &amp; reassembly</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Carton packing for kitchen &amp; fragile items</div>
+              </div>
+            </div>
+            <a href="/quote?size=2+BHK+Family+Move" class="btn btn-primary btn-full">Request 2 BHK Quote</a>
+          </div>
+
+          <div class="pricing-tier-card">
+            <div>
+              <div class="badge-pill orange">LOCAL HOUSEHOLD</div>
+              <h3 class="tier-title">3 BHK+ Local Shifting</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">For larger multi-bedroom flats and independent homes requiring larger trucks.</p>
+              <div class="tier-price-row">
+                <span class="tier-price">₹8,500*</span>
+                <span class="tier-price-sub">Indicative starting base</span>
+              </div>
+              <div class="tier-features-list">
+                <div class="tier-feature-item"><i data-lucide="check"></i> Comprehensive multi-layer packing</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Larger container fleet as per volume</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Multi-person crew &amp; coordinator supervision</div>
+                <div class="tier-feature-item"><i data-lucide="check"></i> Room-by-room unloading placement</div>
+              </div>
+            </div>
+            <a href="/quote?size=3+BHK+Family+Move" class="btn btn-outline btn-full">Request 3 BHK+ Quote</a>
+          </div>
+        </div>
+
+        <p style="text-align:center;font-size:0.84rem;color:var(--text-muted);margin-top:1.75rem;">
+          * Starting estimates apply to basic short-distance local shifting without stair-carry surcharges, specialized wooden crating, or optional transit insurance. Final rates are confirmed only after reviewing your exact inventory and route.
         </p>
       </div>
     </section>
 
-    <!-- BOTTOM CTA -->
+    <!-- 2. SEPARATE QUOTE CATEGORIES -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="sec-header">
+          <div class="badge-pill orange">SERVICE-WISE QUOTATIONS</div>
+          <h2 class="sec-title">Intercity, Domestic, Vehicle &amp; Office Quotations</h2>
+          <p class="sec-desc">Long-distance, commercial, and vehicle moves depend directly on route distance and carrier choice and are quoted individually after survey.</p>
+        </div>
+
+        <div class="grid-4-col">
+          <div class="feature-white-card">
+            <div>
+              <div class="feature-icon-circle"><i data-lucide="route"></i></div>
+              <h3 class="feature-card-title">Intercity Shifting</h3>
+              <p class="feature-card-desc">Routes like Mumbai–Pune or Mumbai–Nashik depend on highway distance, toll charges, truck size (shared vs. dedicated), and packing grade.</p>
+            </div>
+            <a href="/intercity-shifting" class="srv-learn-link" style="margin-top:0.75rem;">Intercity Details <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+
+          <div class="feature-white-card">
+            <div>
+              <div class="feature-icon-circle"><i data-lucide="truck"></i></div>
+              <h3 class="feature-card-title">Domestic Relocation</h3>
+              <p class="feature-card-desc">Pan-India moves (Delhi, Bengaluru, Hyderabad, Ahmedabad) are quoted based on volume in cubic feet/truck space, state tolls, and transit insurance choice.</p>
+            </div>
+            <a href="/domestic-relocation" class="srv-learn-link" style="margin-top:0.75rem;">Domestic Details <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+
+          <div class="feature-white-card">
+            <div>
+              <div class="feature-icon-circle"><i data-lucide="car"></i></div>
+              <h3 class="feature-card-title">Vehicle Transportation</h3>
+              <p class="feature-card-desc">Car and bike transport quotes vary by vehicle size/cc, origin-destination distance, protective crating/wrapping, and enclosed vs. open carrier option.</p>
+            </div>
+            <a href="/car-transportation" class="srv-learn-link" style="margin-top:0.75rem;">Vehicle Details <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+
+          <div class="feature-white-card">
+            <div>
+              <div class="feature-icon-circle"><i data-lucide="building-2"></i></div>
+              <h3 class="feature-card-title">Office Relocation</h3>
+              <p class="feature-card-desc">Commercial quotes depend on workstation count, IT/server equipment handling, weekend or night shift requirements, and dismantling scope.</p>
+            </div>
+            <a href="/office-relocation" class="srv-learn-link" style="margin-top:0.75rem;">Office Details <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DETAILED COST FACTORS, GST, INSURANCE & EXCLUSIONS -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="sec-header">
+          <div class="badge-pill orange">BILLING TRANSPARENCY</div>
+          <h2 class="sec-title">What Affects Your Final Shifting Bill</h2>
+          <p class="sec-desc">Review every billing component, statutory tax note, insurance condition, and exclusion before booking.</p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Cost / Policy Component</th>
+                <th>How It Is Evaluated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Distance Factors</strong></td>
+                <td>Calculated on actual road distance between pickup and destination, fuel rates, highway tolls, and city entry permits.</td>
+              </tr>
+              <tr>
+                <td><strong>Inventory &amp; Volume</strong></td>
+                <td>Total cartons, large furniture (beds, wardrobes, sofas), appliances, and heavy items determine vehicle capacity and crew size.</td>
+              </tr>
+              <tr>
+                <td><strong>Floor Level &amp; Lift Availability</strong></td>
+                <td>Ground floor or working service-lift buildings keep labor minimal. Non-lift upper floors (especially 2nd floor and above) add manual stair-carry effort.</td>
+              </tr>
+              <tr>
+                <td><strong>Packing Requirements</strong></td>
+                <td>Standard multi-layer packing is priced according to material quantity. Custom wooden crating for glass, marble, or large TVs is quoted separately.</td>
+              </tr>
+              <tr>
+                <td><strong>Additional Charges (If Applicable)</strong></td>
+                <td>Long-carry distance (if truck cannot park near building gate), extra waiting hours due to customer/society delays, or undeclared items added on moving day.</td>
+              </tr>
+              <tr>
+                <td><strong>GST Applicability</strong></td>
+                <td>Goods and Services Tax (GST) is applicable as per prevailing government tax rules on invoiced transport/packing services where applicable.</td>
+              </tr>
+              <tr>
+                <td><strong>Insurance Conditions</strong></td>
+                <td>Transit insurance is optional and charged based on the declared value of goods and chosen policy terms; claims require documented LR inspection and timely reporting.</td>
+              </tr>
+              <tr>
+                <td><strong>Exclusions</strong></td>
+                <td>Hazardous/flammable items, cash, jewelry, legal documents, perishable foods, owner-packed fragile cartons (PBO), and pre-existing internal electrical/mechanical appliance faults.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inclusions-exclusions-grid" style="margin-top:2rem;">
+          <div class="inc-exc-card included">
+            <h3 class="inc-exc-title"><i data-lucide="check-circle-2" style="color:var(--green);"></i> Included in Standard Written Quotes</h3>
+            <ul class="check-list-clean">
+              <li><i data-lucide="check" style="color:var(--green);"></i> Pre-move telephonic or on-site inventory assessment</li>
+              <li><i data-lucide="check" style="color:var(--green);"></i> Agreed packing materials (bubble wrap, corrugated sheets, tape)</li>
+              <li><i data-lucide="check" style="color:var(--green);"></i> Trained crew for loading, securing, and destination unloading</li>
+              <li><i data-lucide="check" style="color:var(--green);"></i> Transport vehicle &amp; driver charges for the agreed route</li>
+            </ul>
+          </div>
+
+          <div class="inc-exc-card excluded">
+            <h3 class="inc-exc-title"><i data-lucide="alert-circle" style="color:#D97706;"></i> Common Exclusions &amp; Client Responsibilities</h3>
+            <ul class="check-list-clean">
+              <li><i data-lucide="minus" style="color:#D97706;"></i> AC uninstallation/reinstallation, plumbing, or specialized electrician work</li>
+              <li><i data-lucide="minus" style="color:#D97706;"></i> Building society gate passes, lift deposits, or municipal parking fees</li>
+              <li><i data-lucide="minus" style="color:#D97706;"></i> Transport of cash, gold/jewelry, documents, LPG cylinders, or pets</li>
+              <li><i data-lucide="minus" style="color:#D97706;"></i> Optional transit insurance premium (unless opted &amp; billed)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-sm">
       <div class="container">
         <div class="cta-banner-card">
-          <h2 class="cta-title">Need an Accurate Written Binding Quote?</h2>
-          <p class="cta-sub">Fill our online form or call us directly. Our supervisors will give you a guaranteed fixed price with zero surprises.</p>
+          <h2 class="cta-title">Want an Itemized Written Estimate?</h2>
+          <p class="cta-sub">Share your move details online or call us so we can prepare a clear breakdown for your exact route.</p>
           <div class="cta-btn-group">
-            <a href="quote.html" class="btn btn-outline-dark btn-lg" style="background:#fff;color:var(--text-main);border-color:#fff;">
-              Calculate Free Quote
-            </a>
-            <a href="tel:+918218059678" class="btn btn-outline-dark btn-lg">
-              Call +91 8218059678
-            </a>
+            <a href="/quote" class="btn btn-outline-dark btn-lg" style="background:#fff;color:var(--text-main);border-color:#fff;">Get Free Quote</a>
+            <a href="tel:+918218059678" class="btn btn-outline-dark btn-lg">Call +91 8218059678</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Site Footer">
     <div class="container">
       <div class="footer-grid-4">
         <div>
-          <a href="index.html" class="nav-brand" style="margin-bottom:1rem;">
-            <img src="assets/images/logo.png" alt="Shantanu Logo" class="brand-img" style="height:44px;">
+          <a href="/" class="nav-brand" style="margin-bottom:1rem;">
+            <img src="assets/images/shantanu-logo.webp" alt="Shantanu Logo" class="brand-img" width="44" height="44" style="height:44px;">
             <div class="brand-text">
               <span class="brand-name" style="color:#FFFFFF;font-size:1.15rem;">SHANTANU <span style="color:#F97316;">PACKERS</span></span>
-              <span class="brand-tag" style="color:#94A3B8;">MUMBAI RELOCATION ENTERPRISE</span>
+              <span class="brand-tag" style="color:#94A3B8;">MUMBAI &amp; PAN-INDIA RELOCATION</span>
             </div>
           </a>
           <p style="font-size:0.88rem;color:#94A3B8;line-height:1.65;margin-bottom:1.25rem;">
-            Shantanu Packers &amp; Movers is Mumbai's premier trusted relocation enterprise offering household shifting, office relocation, vehicle transport, and safe warehouse storage across Maharashtra and Pan-India.
+            Govt. MSME-registered relocation company in Nalasopara East, Palghar serving Mumbai, Maharashtra, and Pan-India routes.
           </p>
           <div class="footer-udyam-box">
-            <div class="udyam-pill-text">UDYAM REGISTRATION NUMBER: UDYAM-MH-17-0244739</div>
-            <div class="udyam-pill-sub">Govt. of India Ministry of MSME Registered Enterprise • Nalasopara East, Mumbai</div>
+            <div class="udyam-pill-text">UDYAM REGISTRATION: UDYAM-MH-17-0244739</div>
+            <div class="udyam-pill-sub">Ministry of MSME, Govt. of India • Nalasopara East</div>
           </div>
         </div>
 
         <div>
           <div class="footer-col-title">Quick Navigation</div>
           <div class="footer-links-list">
-            <a href="index.html">› Home</a>
-            <a href="about.html">› About Us</a>
-            <a href="services.html">› All Services</a>
-            <a href="gallery.html">› Photo Gallery</a>
-            <a href="pricing.html">› Rates &amp; Pricing</a>
-            <a href="contact.html">› Contact Us</a>
-            <a href="quote.html" style="color:#F97316;font-weight:700;">› Get Free Quote</a>
+            <a href="/">› Home</a>
+            <a href="/about">› About Us</a>
+            <a href="/services">› All Services</a>
+            <a href="/pricing">› Rates &amp; Pricing</a>
+            <a href="/gallery">› Photo Gallery</a>
+            <a href="/faqs">› FAQs</a>
+            <a href="/contact">› Contact Us</a>
+            <a href="/quote" style="color:#F97316;font-weight:700;">› Get Free Quote</a>
           </div>
         </div>
 
         <div>
-          <div class="footer-col-title">Coverage</div>
-          <div class="footer-links-list" style="font-size:0.85rem;">
-            <span>• Nalasopara &amp; Palghar</span>
-            <span>• Vasai &amp; Virar</span>
-            <span>• Borivali &amp; Kandivali</span>
-            <span>• Andheri &amp; Goregaon</span>
-            <span>• Thane &amp; Navi Mumbai</span>
-            <span>• Pune &amp; Nashik</span>
+          <div class="footer-col-title">Core Services</div>
+          <div class="footer-links-list">
+            <a href="/household-packers-and-movers">› Household Shifting</a>
+            <a href="/office-relocation">› Office Relocation</a>
+            <a href="/local-shifting">› Local Shifting</a>
+            <a href="/intercity-shifting">› Intercity Shifting</a>
+            <a href="/domestic-relocation">› Domestic Relocation</a>
+            <a href="/car-transportation">› Car Transportation</a>
+            <a href="/bike-transportation">› Bike Transportation</a>
+            <a href="/warehouse-and-storage">› Warehouse &amp; Storage</a>
           </div>
         </div>
 
         <div>
           <div class="footer-col-title">Registered Office</div>
           <div class="footer-contact-item"><i data-lucide="map-pin"></i><span>S/N 01, Bilal Pada, PALGHAR Road, Nalasopara East, Maharashtra - 401209</span></div>
-          <div class="footer-contact-item"><i data-lucide="phone-call"></i><span><a href="tel:+918218059678">+91 8218059678</a></span></div>
+          <div class="footer-contact-item"><i data-lucide="phone-call"></i><span><a href="tel:+918218059678">+91 8218059678</a> / <a href="tel:+919371482180">+91 9371482180</a></span></div>
           <div class="footer-contact-item"><i data-lucide="mail"></i><span><a href="mailto:shantanupackers@gmail.com">shantanupackers@gmail.com</a></span></div>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>&copy; 2024 Shantanu Packers and Movers. All rights reserved. | MSME: UDYAM-MH-17-0244739</div>
+        <div>&copy; 2024–2026 Shantanu Packers and Movers. All rights reserved. | MSME: UDYAM-MH-17-0244739</div>
         <div style="display:flex;gap:1.5rem;">
-          <a href="terms-and-conditions.html" style="color:#94A3B8;">Terms &amp; Conditions</a>
-          <a href="privacy-policy.html" style="color:#94A3B8;">Privacy Policy</a>
+          <a href="/terms-and-conditions" style="color:#94A3B8;">Terms &amp; Conditions</a>
+          <a href="/privacy-policy" style="color:#94A3B8;">Privacy Policy</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <div class="mobile-bottom-bar">
+  <div class="mobile-bottom-bar" aria-label="Mobile quick actions">
     <div class="mobile-bar-grid">
-      <a href="tel:+918218059678" class="mbb-btn call"><i data-lucide="phone-call"></i><span>Call Now</span></a>
-      <a href="https://wa.me/918218059678" target="_blank" rel="noopener" class="mbb-btn wa"><i data-lucide="message-circle"></i><span>WhatsApp</span></a>
-      <a href="quote.html" class="mbb-btn quote"><i data-lucide="file-text"></i><span>Get Quote</span></a>
+      <a href="tel:+918218059678" class="mbb-btn call"><i data-lucide="phone-call" style="width:16px;height:16px;"></i><span>Call Now</span></a>
+      <a href="https://wa.me/918218059678?text=Hello%20Shantanu%20Packers%20%26%20Movers%2C%20I%20need%20a%20relocation%20quotation.%20Please%20contact%20me." target="_blank" rel="noopener" class="mbb-btn wa"><i data-lucide="message-circle" style="width:16px;height:16px;"></i><span>WhatsApp</span></a>
+      <a href="/quote" class="mbb-btn quote"><i data-lucide="file-text" style="width:16px;height:16px;"></i><span>Get Quote</span></a>
     </div>
   </div>
 
